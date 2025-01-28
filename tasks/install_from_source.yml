@@ -7,7 +7,7 @@
   include_vars: "{{ ansible_os_family }}{{ ansible_distribution_major_version }}.yml"
   when: ansible_os_family == 'RedHat'
 
-- include: "{{ ansible_os_family }}_from_source.yml"
+- include_tasks: "{{ ansible_os_family }}_from_source.yml"
 
 - name: Installed version of Agent
   shell: /usr/local/bin/ocsinventory-agent --version 2>/dev/null | sed -e 's/.*(\(.*\))/\1/'
