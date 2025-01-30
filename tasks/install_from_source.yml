@@ -9,6 +9,11 @@
 
 - include_tasks: "{{ ansible_os_family }}_from_source.yml"
 
+- name: Template the configuration file
+  template:
+    src: templates/ocsinventory-agent.cfg
+    dest: "{{ ocs_configdir }}/ocsinventory-agent.cfg"
+
 - name: Installed version of Agent
   shell: /usr/local/bin/ocsinventory-agent --version 2>/dev/null | sed -e 's/.*(\(.*\))/\1/'
   register: reg_ocs_installed_version
